@@ -8,7 +8,6 @@ class KajianMaghribKamisScreen extends StatefulWidget {
 }
 
 class _KajianMaghribKamisScreenState extends State<KajianMaghribKamisScreen> {
-  bool _customTileExpanded = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(

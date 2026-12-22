@@ -8,7 +8,6 @@ class KhutbahJumatScreen extends StatefulWidget {
 }
 
 class _KhutbahJumatScreenState extends State<KhutbahJumatScreen> {
-  bool _customTileExpanded = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
