@@ -64,7 +64,7 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData(
         useMaterial3: true,
         // Project wide Card themes, change this to change all card styles
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           color: const Color(0xffF9FCF2),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.0),
