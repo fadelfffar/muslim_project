@@ -27,13 +27,12 @@ class NotificationService {
         AndroidInitializationSettings('@mipmap/ic_launcher');
   
   // time zone initialization
-  final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
+  final TimezoneInfo currentTimeZone = await FlutterTimezone.getLocalTimezone();
   tz.initializeTimeZones();
   // Starting in version 2.0 of the plugin, scheduling notifications now requires
   // developers to specify a date and time relative to a specific time zone.
   // required: set local time zone, use with flutter_timezone
-  // TODO: test time_zone
-  tz.setLocalLocation(tz.getLocation('Asia/Jakarta'));
+  tz.setLocalLocation(tz.getLocation(currentTimeZone.identifier));
 
   // prepare iOS initialization
   const initSettingsIOs = DarwinInitializationSettings(
@@ -49,7 +48,7 @@ class NotificationService {
   );
 
   // finally initialize the plugin
-  await notificationPlugin.initialize(initializationSettings);
+  await notificationPlugin.initialize(settings: initializationSettings);
 
   }
   // Notification Detail Setup
@@ -77,10 +76,10 @@ class NotificationService {
     String? body
   }) async {
     notificationPlugin.show(
-      id,
-      title,
-      body,
-      NotificationDetails(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'your channel id $randomId',
           'your channel name',
@@ -100,11 +99,11 @@ class NotificationService {
     required String scheduledTime,
   }) async {
     await notificationPlugin.zonedSchedule(
-      id,
-      title,
-      body,
-      tz.TZDateTime.parse(tz.local, scheduledTime).subtract(const Duration(minutes: 30)),
-      NotificationDetails(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: tz.TZDateTime.parse(tz.local, scheduledTime).subtract(const Duration(minutes: 30)),
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'your channel id $randomId', 'your channel name',
           channelDescription: 'your channel description',
